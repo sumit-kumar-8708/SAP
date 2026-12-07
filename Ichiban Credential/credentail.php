@@ -1,1 +1,18 @@
+Credential----SAP-----START---------------
 
+1. Development
+ABAP
+123456@Ichiban
+Ichiban#7654321
+Client:200
+Ichiban#7654321
+
+2. Quality
+Quality
+FIORI
+Ichiban@654321
+Credential-----SAP--END-----------------
+
+Credential-----PHP Website--START-----------------
+https://md-ht-8.webhostbox.net:2083/cpsess4849415752/frontend/jupiter/filemanager/index.html
+Credential-----PHP Website--END-----------------
