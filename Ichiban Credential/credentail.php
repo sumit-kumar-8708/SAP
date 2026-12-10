@@ -19,4 +19,8 @@ Credential-----SAP--END-----------------
 
 Credential-----PHP Website--START-----------------
 https://md-ht-8.webhostbox.net:2083/cpsess4849415752/frontend/jupiter/filemanager/index.html
+
+Admin Login
+username: haresh.pradhan@ichiban.net.in
+pass:  QF!e^APzG4#!WOuR
 Credential-----PHP Website--END-----------------
