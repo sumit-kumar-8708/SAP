@@ -8,9 +8,13 @@ Client:200
 Ichiban#7654321
 
 2. Quality
-Quality
 FIORI
 Ichiban@654321
+
+3. Quality
+ACCOUNT1
+Ichiban#3714322
+
 Credential-----SAP--END-----------------
 
 Credential-----PHP Website--START-----------------
