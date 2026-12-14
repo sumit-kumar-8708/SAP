@@ -1,0 +1,73 @@
+
+REPORT zpracticeexceltointernaltable.
+
+TYPE-POOLS truxs.
+
+TYPES: BEGIN OF ts_excl,
+         ccode  TYPE char10,
+         porg   TYPE char10,
+         accgrp TYPE char10,
+       END OF ts_excl.
+
+DATA: gt_raw   TYPE truxs_t_text_data,
+      gt_excel TYPE STANDARD TABLE OF ts_excl,
+      gs_excel TYPE ts_excl.
+
+PARAMETERS p_file TYPE rlgrap-filename.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR p_file.
+  PERFORM f4_filename.
+
+START-OF-SELECTION.
+
+  PERFORM convert_excel_to_table.
+  PERFORM display_data.
+
+FORM f4_filename.
+
+  CALL FUNCTION 'F4_FILENAME'
+    IMPORTING
+      file_name = p_file.
+
+ENDFORM.
+
+FORM convert_excel_to_table.
+
+  CALL FUNCTION 'TEXT_CONVERT_XLS_TO_SAP'
+    EXPORTING
+      i_line_header        = 'X'
+      i_tab_raw_data       = gt_raw
+      i_filename           = p_file
+    TABLES
+      i_tab_converted_data = gt_excel
+    EXCEPTIONS
+      conversion_failed    = 1
+      OTHERS               = 2.
+
+  IF sy-subrc = 0.
+    WRITE: / 'Excel Data Uploaded Successfully'.
+  ELSE.
+    WRITE: / 'Excel Conversion Failed. SY-SUBRC:', sy-subrc.
+  ENDIF.
+
+ENDFORM.
+
+FORM display_data.
+
+  ULINE.
+  WRITE: / 'Company',
+          20 'Purchase Org.',
+          45 'Account Group'.
+  ULINE.
+
+  LOOP AT gt_excel INTO gs_excel.
+
+    WRITE: / gs_excel-ccode,
+             20 gs_excel-porg,
+             45 gs_excel-accgrp.
+
+  ENDLOOP.
+
+  ULINE.
+
+ENDFORM.
